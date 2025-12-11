@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISL Video Call - Indian Sign Language Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-hands"></i> ISL Video Call</h1>
+            <p>Real-time Indian Sign Language Detection in Video Calls</p>
+        </header>
+
+        <div id="join-container">
+            <div class="room-options">
+                <div class="option-box">
+                    <h2>Create a Room</h2>
+                    <p>Start a new video call room</p>
+                    <button id="create-room-btn" class="btn primary-btn">Create Room</button>
+                </div>
+                <div class="option-box">
+                    <h2>Join a Room</h2>
+                    <p>Enter a room ID to join an existing room</p>
+                    <input type="text" id="room-id-input" placeholder="Enter Room ID">
+                    <button id="join-room-btn" class="btn primary-btn">Join Room</button>
+                </div>
+            </div>
+            
+            <div class="isl-info">
+                <h3><i class="fas fa-info-circle"></i> About ISL Detection</h3>
+                <p>This application detects Indian Sign Language (ISL) gestures in real-time during video calls. 
+                   Show hand signs to your camera and the detected sign will appear as captions.</p>
+                <div class="supported-signs">
+                    <h4>Supported Signs:</h4>
+                    <p><strong>Alphabets:</strong> A-Z</p>
+                    <p><strong>Numbers:</strong> 1-9</p>
+                    <p><strong>Common Words:</strong> Hello, Thank You, Yes, No, Good, and more</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="call-container" class="hidden">
+            <div class="room-info">
+                <h2>Room: <span id="room-id-display"></span></h2>
+                <div class="controls">
+                    <button id="toggle-video-btn" class="btn control-btn" title="Toggle Camera"><i class="fas fa-video"></i></button>
+                    <button id="toggle-mic-btn" class="btn control-btn" title="Toggle Microphone"><i class="fas fa-microphone"></i></button>
+                    <button id="leave-btn" class="btn danger-btn">Leave Room</button>
+                </div>
+            </div>
+            
+            <div class="video-area">
+                <div class="video-wrapper">
+                    <div class="video-container">
+                        <video id="local-video" autoplay muted playsinline></video>
+                        <div class="video-label">You</div>
+                        <div id="local-caption" class="caption-overlay">
+                            <span class="caption-text"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <div class="video-container">
+                        <video id="remote-video" autoplay playsinline></video>
+                        <div class="video-label">Remote User</div>
+                        <div id="remote-caption" class="caption-overlay">
+                            <span class="caption-text"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detection-status">
+                <div class="status-item">
+                    <i class="fas fa-hand-paper"></i>
+                    <span>Your Sign: </span>
+                    <strong id="local-sign-display">Waiting for sign...</strong>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-user"></i>
+                    <span>Remote Sign: </span>
+                    <strong id="remote-sign-display">Waiting for remote user...</strong>
+                </div>
+            </div>
+
+            <div class="caption-history">
+                <h3><i class="fas fa-closed-captioning"></i> Caption History</h3>
+                <div id="caption-log" class="caption-log">
+                    <p class="placeholder-text">Signs will appear here as they are detected...</p>
+                </div>
+                <button id="clear-captions-btn" class="btn secondary-btn">Clear History</button>
+            </div>
+        </div>
+
+        <div id="connection-status" class="status-box hidden">
+            <div class="loader"></div>
+            <p>Connecting to room...</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html> 
